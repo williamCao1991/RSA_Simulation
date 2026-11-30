@@ -2,7 +2,7 @@ import random
 
 
 def fast_mod_exp(base: int, power: int, modulus: int) -> int:
-    """Calculate base**power % modulus without computing the full power."""
+    """calculate base**power % modulus without computing the full power."""
     result = 1 % modulus
     base %= modulus
 
@@ -17,7 +17,7 @@ def fast_mod_exp(base: int, power: int, modulus: int) -> int:
 
 
 def mr_test(number: int, base: int) -> bool:
-    """Return True if number passes a Miller-Rabin test with this base."""
+    """return true if number passes a Miller-Rabin test with this base."""
     if number < 2:
         return False
     if number == 2:
@@ -49,7 +49,7 @@ def mr_test(number: int, base: int) -> bool:
 
 
 def get_prime(size: int) -> int:
-    """Generate a probable prime with the requested number of bits."""
+    """generate a probable prime with the requested number of bits."""
     if size < 2:
         raise ValueError("size must be at least 2 bits")
 
@@ -57,10 +57,7 @@ def get_prime(size: int) -> int:
     prime = 0
 
     while not passed:
-        #  number in the range for this bit length, then make it odd.
-        prime = random.randrange(2 ** (size - 1), 2 ** size)
-        if prime % 2 == 0:
-            prime += 1
+        prime = random.randrange(2 ** (size - 1), 2 ** size) | 1
 
         bases = random.sample(range(2, 1001), 10)
 
@@ -74,7 +71,7 @@ def get_prime(size: int) -> int:
 
 
 def ee_alg(a: int, b: int) -> tuple:
-    """Return gcd(a, b), and each value's inverse modulo the other."""
+    """return gcd(a, b), and each value's inverse modulo the other."""
     # Track the remainders 
     old_remainder = a
     remainder = b
@@ -97,3 +94,8 @@ def ee_alg(a: int, b: int) -> tuple:
 
   
     return gcd, old_a_coefficient % b, old_b_coefficient % a
+
+
+def mod_inv(num: int, modulus: int) -> int:
+    """return the modular inverse of num modulo modulus."""
+    return ee_alg(num, modulus)[1]
